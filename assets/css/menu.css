@@ -1,0 +1,339 @@
+/* LEAFORA - Menu page styles (Member 1) */
+
+[hidden] {
+  display: none !important;
+}
+
+.page-header {
+  padding: 2.5rem 0 1rem;
+}
+
+.page-header h1 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--green-dark);
+}
+
+/* Toolbar: category tabs and search */
+.menu-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tab-btn {
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #cfd8d1;
+  background: var(--white);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.tab-btn:hover {
+  background: var(--green-light);
+}
+
+.tab-btn.active {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+  color: var(--white);
+}
+
+.search-box {
+  width: 100%;
+  max-width: 300px;
+  padding: 0.55rem 1rem;
+  border: 1px solid #cfd8d1;
+  border-radius: 999px;
+  background: var(--white);
+  font-family: inherit;
+  font-size: 0.9rem;
+}
+
+.search-box:focus {
+  outline: 2px solid var(--green-main);
+  border-color: transparent;
+}
+
+/* Drink grid and cards */
+.drink-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  padding-bottom: 3rem;
+}
+
+.drink-card {
+  background: var(--white);
+  border: 1px solid #e3e8e4;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.drink-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(31, 77, 54, 0.12);
+}
+
+.drink-image {
+  position: relative;
+  background: var(--green-light);
+  padding: 1.5rem 0;
+  text-align: center;
+}
+
+.drink-icon {
+  font-size: 3.2rem;
+}
+
+.badge-unavailable {
+  position: absolute;
+  top: 0.6rem;
+  left: 0.6rem;
+  background: #e3e8e4;
+  color: var(--text-light);
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+}
+
+.drink-card.unavailable {
+  opacity: 0.65;
+}
+
+.drink-info {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.drink-info h3 {
+  font-size: 1rem;
+  color: var(--green-dark);
+}
+
+.drink-info p {
+  color: var(--text-light);
+  font-size: 0.85rem;
+  margin: 0.25rem 0 1rem;
+  flex: 1;
+}
+
+.drink-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.drink-price {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.btn-small {
+  padding: 0.35rem 0.9rem;
+  font-size: 0.8rem;
+}
+
+.btn-disabled {
+  background: #e3e8e4;
+  border-color: #e3e8e4;
+  color: var(--text-light);
+  cursor: not-allowed;
+}
+
+.empty-message {
+  text-align: center;
+  color: var(--text-light);
+  padding: 2rem 0 4rem;
+}
+
+/* Customisation popup */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(20, 40, 30, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 200;
+}
+
+.modal.open {
+  display: flex;
+}
+
+.modal-box {
+  position: relative;
+  background: var(--white);
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 1.5rem;
+}
+
+.modal-close {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.9rem;
+  background: none;
+  border: none;
+  font-size: 1.8rem;
+  line-height: 1;
+  color: var(--text-light);
+  cursor: pointer;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.modal-icon {
+  background: var(--green-light);
+  border-radius: var(--radius);
+  font-size: 2.2rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.modal-header h2 {
+  font-size: 1.2rem;
+  color: var(--green-dark);
+}
+
+.modal-header p {
+  color: var(--text-light);
+  font-size: 0.85rem;
+}
+
+.modal-box h4 {
+  font-size: 0.85rem;
+  margin: 1rem 0 0.4rem;
+  color: var(--text);
+}
+
+.option-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.option-btn {
+  padding: 0.45rem 0.9rem;
+  border: 1px solid #cfd8d1;
+  border-radius: 10px;
+  background: var(--white);
+  font-family: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.option-btn small {
+  display: block;
+  color: var(--text-light);
+  font-size: 0.72rem;
+}
+
+.option-btn:hover {
+  background: var(--green-light);
+}
+
+.option-btn.active {
+  background: var(--green-light);
+  border-color: var(--green-main);
+  color: var(--green-dark);
+  font-weight: 600;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e3e8e4;
+}
+
+.qty-control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.qty-control button {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #cfd8d1;
+  background: var(--white);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.qty-control button:hover {
+  background: var(--green-light);
+}
+
+.modal-price small {
+  display: block;
+  color: var(--text-light);
+  font-size: 0.72rem;
+}
+
+/* Small message that appears after adding to cart */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--green-dark);
+  color: var(--white);
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  z-index: 300;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+@media (max-width: 700px) {
+  .search-box {
+    max-width: 100%;
+  }
+}
