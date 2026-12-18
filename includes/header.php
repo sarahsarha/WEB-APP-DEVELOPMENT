@@ -31,7 +31,9 @@ $isLoggedIn = isset($_SESSION['user_id']);
 
 <header class="site-header">
   <nav class="navbar">
-    <a href="<?php echo $base; ?>index.php" class="logo">&#127811; LEAFORA</a>
+    <a href="<?php echo $base; ?>index.php" class="logo">
+      <img src="<?php echo $base; ?>assets/images/logo.png" alt="LEAFORA Logo" class="logo-img">
+    </a>
 
     <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
 
