@@ -20,51 +20,57 @@ include 'includes/header.php';
           <a href="menu.php" class="btn btn-outline">Browse Menu</a>
         </div>
       </div>
-      <div class="hero-cups animate-in" aria-hidden="true">
-        <span>&#129483;</span>
-        <span>&#129483;</span>
-        <span>&#129483;</span>
+      <div class="hero-cups animate-in">
+        <img src="assets/images/hero-drinks.png" alt="Leafora Signature Drinks Trio" class="hero-drinks-img">
       </div>
     </div>
   </section>
 
-  <!-- Beverage series -->
-  <section class="section">
-    <div class="container">
-      <h2 class="section-title animate-in">Our Beverage Series</h2>
-      <p class="section-subtitle animate-in">Choose a series to start browsing.</p>
+<!-- Beverage series -->
+<section class="section">
+  <div class="container">
+    <h2 class="section-title animate-in">Our Beverage Series</h2>
+    <p class="section-subtitle animate-in">Choose a series to start browsing.</p>
 
-      <div class="series-grid">
-        <article class="series-card animate-in">
-          <div class="series-icon">&#129483;</div>
-          <h3>Signature Milk Tea</h3>
-          <p>Explore the signature milk tea range.</p>
-          <a href="menu.php?series=signature" class="btn btn-outline">View Series</a>
-        </article>
+    <div class="series-grid">
+      <article class="series-card animate-in">
+        <div class="series-icon">
+          <img src="assets/images/series-signature.png" alt="Signature Milk Tea">
+        </div>
+        <h3>Signature Milk Tea</h3>
+        <p>Explore the signature milk tea range.</p>
+        <a href="menu.php?series=signature" class="btn btn-outline">View Series</a>
+      </article>
 
-        <article class="series-card animate-in">
-          <div class="series-icon">&#127861;</div>
-          <h3>Botanical Tea</h3>
-          <p>Explore the botanical tea range.</p>
-          <a href="menu.php?series=botanical" class="btn btn-outline">View Series</a>
-        </article>
+      <article class="series-card animate-in">
+        <div class="series-icon">
+          <img src="assets/images/series-botanical.png" alt="Botanical Tea">
+        </div>
+        <h3>Botanical Tea</h3>
+        <p>Explore the botanical tea range.</p>
+        <a href="menu.php?series=botanical" class="btn btn-outline">View Series</a>
+      </article>
 
-        <article class="series-card animate-in">
-          <div class="series-icon">&#127825;</div>
-          <h3>Fresh Fruit Tea</h3>
-          <p>Explore the fresh fruit tea range.</p>
-          <a href="menu.php?series=fruit" class="btn btn-outline">View Series</a>
-        </article>
+      <article class="series-card animate-in">
+        <div class="series-icon">
+          <img src="assets/images/series-fruit.png" alt="Fresh Fruit Tea">
+        </div>
+        <h3>Fresh Fruit Tea</h3>
+        <p>Explore the fresh fruit tea range.</p>
+        <a href="menu.php?series=fruit" class="btn btn-outline">View Series</a>
+      </article>
 
-        <article class="series-card animate-in">
-          <div class="series-icon">&#10024;</div>
-          <h3>Special Creation</h3>
-          <p>Explore the special creation range.</p>
-          <a href="menu.php?series=special" class="btn btn-outline">View Series</a>
-        </article>
-      </div>
+      <article class="series-card animate-in">
+        <div class="series-icon">
+          <img src="assets/images/series-special.png" alt="Special Creation" class="scale-up">
+        </div>
+        <h3>Special Creation</h3>
+        <p>Explore the special creation range.</p>
+        <a href="menu.php?series=special" class="btn btn-outline">View Series</a>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
   <!-- How it works -->
   <section class="section">

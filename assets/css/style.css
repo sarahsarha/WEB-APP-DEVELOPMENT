@@ -1,10 +1,10 @@
 /* ===== LEAFORA - Global Styles (Member 1) ===== */
 
 :root {
-  --green-dark: #1f4d36;
-  --green-main: #2f6b4a;
-  --green-light: #e6f0e8;
-  --cream: #f7f5ee;
+  --green-dark: #2B4C3A;
+  --green-main: #2F6B4A;
+  --green-light: #F7FSEE;
+  --cream: #F7F5ee;
   --text: #24332b;
   --text-light: #5f6f66;
   --white: #ffffff;
@@ -103,10 +103,13 @@ a {
 }
 
 .logo {
-  font-size: 1.3rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--green-dark);
+  display: flex;
+  align-items: center;
+}
+
+.logo-img {
+  height: 90px; /* adjust this number to make it bigger or smaller */
+  width: auto;
 }
 
 .nav-links {
@@ -226,11 +229,18 @@ a {
 }
 
 .hero-cups {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  gap: 1rem;
-  font-size: clamp(3rem, 9vw, 6rem);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-drinks-img {
+    width: 100%;
+    max-width: 580px; /* Change this number to make it bigger or smaller */
+    height: auto;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.08)); /* Optional soft shadow */
 }
 
 .section {
@@ -273,6 +283,10 @@ a {
   font-size: 3rem;
   padding: 1rem;
   margin-bottom: 0.8rem;
+}
+
+.series-icon img.scale-up {
+  transform: scale(1.15); /* Adjust to 1.15, 1.2, 1.25 etc. until it matches */
 }
 
 .series-card h3 {
