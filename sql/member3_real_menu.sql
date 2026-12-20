@@ -1,6 +1,6 @@
--- LEAFORA real menu with product photos (Member 3).
+-- LEAFORA real menu with product photos (Member 3). 
 -- LOCAL USE: this wipes the sample drinks and carts, then loads the 7 real drinks.
--- Do NOT run it on a shared database that already has orders.
+-- Do NOT run on a shared database that already has orders.
 -- Prices are PLACEHOLDERS: confirm them with your group (Member 5 can edit them later in the admin page).
 USE leafora;
 
