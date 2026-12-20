@@ -65,8 +65,8 @@ $stmt = $pdo->prepare(
     'SELECT COUNT(DISTINCT o.order_id) AS total_orders,
             COALESCE(SUM(oi.quantity), 0) AS drinks_ordered,
             COALESCE(SUM(DISTINCT o.total_amount), 0) AS total_spent
-     FROM Orders o
-     LEFT JOIN OrderItem oi ON o.order_id = oi.order_id
+     FROM orders o
+     LEFT JOIN order_item oi ON o.order_id = oi.order_id
      WHERE o.member_id = ?'
 );
 $stmt->execute([$memberId]);
@@ -77,9 +77,9 @@ $stmt = $pdo->prepare(
     'SELECT o.order_id, o.order_number, o.order_date, o.total_amount, o.order_status,
             GROUP_CONCAT(b.beverage_name SEPARATOR ", ") AS items,
             COALESCE(SUM(oi.quantity), 0) AS total_qty
-     FROM Orders o
-     LEFT JOIN OrderItem oi ON o.order_id = oi.order_id
-     LEFT JOIN Beverage b ON oi.beverage_id = b.beverage_id
+     FROM orders o
+     LEFT JOIN order_item oi ON o.order_id = oi.order_id
+     LEFT JOIN beverage b ON oi.beverage_id = b.beverage_id
      WHERE o.member_id = ?
      GROUP BY o.order_id
      ORDER BY o.order_date DESC'
