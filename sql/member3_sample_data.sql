@@ -1,4 +1,4 @@
--- Sample catalogue data (from the SRS mock-ups). Placeholder names/prices only.
+-- Sample catalogue data.Names/prices only.
 USE leafora;
 
 INSERT INTO category (category_id, category_name, description) VALUES
