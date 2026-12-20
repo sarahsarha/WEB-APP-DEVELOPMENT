@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Drink">
+<rect width="120" height="120" fill="#e7efe4"/>
+<rect x="56" y="8" width="5" height="34" rx="2" fill="#2d6a4f" transform="rotate(8 58 25)"/>
+<path d="M36 40h48l-6 62a6 6 0 0 1-6 5H48a6 6 0 0 1-6-5z" fill="#c9dcc3" stroke="#2d6a4f" stroke-width="3"/>
+<path d="M40 62h40l-3 36H43z" fill="#8fb98c"/>
+<rect x="32" y="34" width="56" height="8" rx="4" fill="#2d6a4f"/>
+</svg>

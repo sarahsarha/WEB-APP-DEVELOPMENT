@@ -11,8 +11,9 @@ $base = $base ?? '';
 // Each page can set its own title
 $pageTitle = $pageTitle ?? 'LEAFORA - Sip into Calmness';
 
-// Number of items in the cart (to be connected with Member 3)
-$cartCount = 0;
+// Number of items in the cart (Member 3: connected)
+require_once __DIR__ . '/cart_functions.php';
+$cartCount = cart_count();
 
 // Check whether the user is logged in (to be connected with Member 2)
 $isLoggedIn = isset($_SESSION['user_id']);
@@ -22,10 +23,14 @@ $isLoggedIn = isset($_SESSION['user_id']);
 <head>
     <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="<?php echo htmlspecialchars(csrf_token()); ?>">
   <title><?php echo htmlspecialchars($pageTitle); ?></title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?php echo $base; ?>assets/css/style.css">
+  <?php foreach (($extraCss ?? []) as $css): ?>
+  <link rel="stylesheet" href="<?php echo $base . htmlspecialchars($css); ?>">
+  <?php endforeach; ?>
 </head>
 <body>
 
