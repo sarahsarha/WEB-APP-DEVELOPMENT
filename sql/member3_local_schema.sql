@@ -1,5 +1,5 @@
--- LEAFORA - Member 3 LOCAL TEST SCHEMA (matches ERD Figure 2 in the SRS)
--- Member 4 owns the real schema. Only run this if Member 4's schema is not in GitHub yet.
+-- LEAFORA - Member 3 LOCAL TEST SCHEMA (referred ERD Figure 2 in the SRS) - delete later on for member 4
+-- Member 4 owns the real schema
 -- Table names are lowercase snake_case because the hosting servers are Linux (case-sensitive).
 
 CREATE DATABASE IF NOT EXISTS leafora CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
