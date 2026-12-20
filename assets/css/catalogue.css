@@ -1,6 +1,6 @@
-/* LEAFORA catalogue + cart styles (Member 3). Needs a browser with CSS nesting (Chrome 112+). */
+/* LEAFORA catalogue + cart styles (Nur Najla Maisarah). Needs a browser with CSS nesting (Chrome 112+). */
 .cat {
-  /* Catalogue + cart page wrapper (Member 3). Everything is nested under .cat so it cannot clash with style.css */
+  /* Catalogue + cart page wrapper. Everything is nested under .cat so it cannot clash with style.css */
   --green: #2d6a4f; --green-dark: #1f4d39; --leaf: #e7efe4; --paper: #f7f6f0;
   --ink: #1d2b24; --muted: #66756c; --line: #d9e0d5; --danger: #b3412f;
   --radius: 12px;
