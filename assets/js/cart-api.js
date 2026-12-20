@@ -1,4 +1,4 @@
-/* Shared helpers for the catalogue and cart pages (Member 3). */
+/* Shared helpers for the catalogue and cart pages (Nur Najla Maisarah). */
 (function () {
   'use strict';
 
