@@ -9,7 +9,11 @@
   const status = document.getElementById('menu-status');
   const dlg = document.getElementById('customise');
 
-  let category = parseInt(new URLSearchParams(location.search).get('category'), 10) || 0;
+  const urlParams = new URLSearchParams(location.search);
+  let category = parseInt(urlParams.get('category'), 10) || 0;
+  // The Home page links look like menu.php?series=signature (also botanical, fruit, special).
+  // We match that word against the series names the database gives us.
+  let seriesWord = (urlParams.get('series') || '').toLowerCase().trim();
   let categoriesBuilt = false;
   let timer;
 
@@ -23,7 +27,14 @@
       const res = await fetch('api/beverages.php?' + params, { credentials: 'same-origin' });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Could not load the menu.');
-      if (!categoriesBuilt) buildTabs(data.categories);
+      if (!categoriesBuilt) {
+        buildTabs(data.categories);
+        if (seriesWord && !category) {
+          const match = data.categories.find(c => c.name.toLowerCase().includes(seriesWord));
+          seriesWord = '';
+          if (match) { category = match.id; markTab(); return load(); }   // reload with the series filter
+        }
+      }
       renderGrid(data.beverages);
       status.textContent = data.beverages.length ? '' : 'No beverages found. Try another name or series.';
     } catch (err) {
@@ -77,17 +88,32 @@
 
       document.getElementById('c-img').src = d.image;
       document.getElementById('c-name').textContent = d.name;
-      document.getElementById('c-series').textContent = d.category;
-      document.getElementById('c-desc').textContent = d.description || '';
+      document.getElementById('c-series').textContent = d.category + (d.description ? ' \u00b7 ' + d.description : '');
       document.getElementById('c-error').textContent = '';
 
-      choiceGroup('c-sizes', d.sizes, s => s.id, s => s.name + (s.extra ? ' + ' + money(s.extra) : ' ' + money(d.price)),
-                  s => s.id === state.size.id, s => { state.size = s; refresh(); });
+      sizeGroup(d.sizes, d.price);
       choiceGroup('c-sugar', d.sugar, v => v, v => v, v => v === state.sugar, v => { state.sugar = v; refresh(); });
       choiceGroup('c-ice', d.ice, v => v, v => v, v => v === state.ice, v => { state.ice = v; refresh(); });
       refresh();
       dlg.showModal();
     } catch (err) { toast(err.message || 'Could not open this drink.'); }
+  }
+
+  // Cup size: two option boxes, e.g.  Regular / RM 9.90   and   Large / + RM 1.50 . RM 11.40
+  function sizeGroup(sizes, base) {
+    const box = document.getElementById('c-sizes');
+    box.replaceChildren(...sizes.map(sz => {
+      const price = base + sz.extra;
+      const label = sz.extra ? '+ ' + money(sz.extra) + ' \u00b7 ' + money(price) : money(price);
+      return el('button', {
+        type: 'button', class: 'size-opt', 'aria-pressed': String(sz.id === state.size.id),
+        onclick: () => {
+          state.size = sz;
+          box.querySelectorAll('.size-opt').forEach((b, i) => b.setAttribute('aria-pressed', String(sizes[i].id === sz.id)));
+          refresh();
+        }
+      }, el('span', { class: 'so-name', text: sz.name }), el('span', { class: 'so-price', text: label }));
+    }));
   }
 
   function choiceGroup(id, items, getKey, getLabel, isOn, onPick) {

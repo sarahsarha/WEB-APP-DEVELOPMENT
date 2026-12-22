@@ -26,19 +26,19 @@
     checkout.setAttribute('aria-disabled', String(cart.total <= 0));
     status.textContent = hasUnavailable ? 'Some drinks are now unavailable. Please remove them before checkout.' : '';
 
-    list.replaceChildren(...cart.items.map(i => el('article', { class: 'line' + (i.available ? '' : ' is-off') },
-      el('img', { src: i.image, alt: '' }),
+    const head = el('div', { class: 'cart-head', 'aria-hidden': 'true' },
+      el('span', { text: 'Item' }), el('span', { text: 'Qty' }), el('span', { text: 'Price' }), el('span'));
+
+    list.replaceChildren(head, ...cart.items.map(i => el('article', { class: 'line' + (i.available ? '' : ' is-off') },
       el('div', { class: 'line-info' },
         el('h3', { text: i.name }),
-        el('p', { class: 'muted', text: `${i.size} · ${i.sugar} sugar · ${i.ice}` }),
+        el('p', { class: 'muted', text: `${i.size} \u00b7 ${i.sugar} sugar \u00b7 ${i.ice}` }),
         i.available ? null : el('p', { class: 'error', text: 'Unavailable' })),
       el('div', { class: 'stepper' },
         el('button', { type: 'button', 'aria-label': 'Decrease quantity of ' + i.name, text: '\u2212', onclick: () => change(i.key, i.qty - 1) }),
         el('output', { text: String(i.qty) }),
         el('button', { type: 'button', 'aria-label': 'Increase quantity of ' + i.name, text: '+', onclick: () => change(i.key, i.qty + 1) })),
-      el('div', { class: 'line-price' },
-        el('strong', { text: money(i.subtotal) }),
-        el('span', { class: 'muted', text: money(i.unit_price) + ' each' })),
+      el('div', { class: 'line-price' }, el('strong', { text: money(i.subtotal) })),
       el('button', { type: 'button', class: 'link-danger', text: 'Remove', onclick: () => remove(i.key, i.name) }))));
   }
 

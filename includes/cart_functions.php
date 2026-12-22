@@ -37,6 +37,7 @@ function cart_count(): int
 /** Add a drink. Returns [bool ok, string message]. */
 function cart_add(PDO $pdo, int $beverageId, int $sizeId, string $sugar, string $ice, int $qty): array
 {
+    cart_merge_once($pdo);
     if (!in_array($sugar, SUGAR_LEVELS, true) || !in_array($ice, ICE_LEVELS, true)) {
         return [false, 'Choose a valid sugar level and ice level.'];
     }
@@ -76,6 +77,7 @@ function cart_add(PDO $pdo, int $beverageId, int $sizeId, string $sugar, string 
 /** Change quantity. Quantity 0 removes the line. */
 function cart_update(PDO $pdo, string $key, int $qty): array
 {
+    cart_merge_once($pdo);
     if (!isset($_SESSION['cart'][$key])) {
         return [false, 'That item is not in your cart.'];
     }
@@ -93,6 +95,7 @@ function cart_update(PDO $pdo, string $key, int $qty): array
 
 function cart_remove(PDO $pdo, string $key): array
 {
+    cart_merge_once($pdo);
     if (!isset($_SESSION['cart'][$key])) {
         return [false, 'That item is not in your cart.'];
     }
@@ -109,6 +112,7 @@ function cart_remove(PDO $pdo, string $key): array
  */
 function cart_get(PDO $pdo): array
 {
+    cart_merge_once($pdo);
     $items = [];
     $total = 0.0;
 
@@ -249,4 +253,18 @@ function cart_merge_on_login(PDO $pdo): void
         ];
     }
     cart_sync_to_db($pdo);
+    $_SESSION['cart_merged_for'] = current_member_id();
+}
+
+/**
+ * Safety net: if a member is logged in and the guest cart has not been merged yet
+ * (for example login.php did not call cart_merge_on_login), do it now, once.
+ * The cart functions call this first, so checkout always finds the cart in the database.
+ */
+function cart_merge_once(PDO $pdo): void
+{
+    $memberId = current_member_id();
+    if ($memberId > 0 && (int)($_SESSION['cart_merged_for'] ?? 0) !== $memberId) {
+        cart_merge_on_login($pdo);
+    }
 }
