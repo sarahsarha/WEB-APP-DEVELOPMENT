@@ -1,16 +1,21 @@
--- LEAFORA real menu with product photos (Member 3). 
--- LOCAL USE: this wipes the sample drinks and carts, then loads the 7 real drinks.
--- Do NOT run on a shared database that already has orders.
+-- LEAFORA real menu with product photos (Member 3).
+-- LOCAL USE: this wipes the drinks, categories and carts, then loads the 7 real drinks.
+-- (Uses DELETE, not TRUNCATE, because TRUNCATE is refused on tables that other tables point to.)
+-- Do NOT run it on a shared database that already has orders.
 -- Prices are PLACEHOLDERS: confirm them with your group (Member 5 can edit them later in the admin page).
 USE leafora;
 
-SET FOREIGN_KEY_CHECKS = 0;
-TRUNCATE TABLE cart_item;
-TRUNCATE TABLE cart;
-TRUNCATE TABLE beverage_size;
-TRUNCATE TABLE beverage;
-TRUNCATE TABLE category;
-SET FOREIGN_KEY_CHECKS = 1;
+DELETE FROM cart_item;
+DELETE FROM cart;
+DELETE FROM beverage_size;
+DELETE FROM beverage;
+DELETE FROM category;
+
+ALTER TABLE cart_item AUTO_INCREMENT = 1;
+ALTER TABLE cart AUTO_INCREMENT = 1;
+ALTER TABLE beverage_size AUTO_INCREMENT = 1;
+ALTER TABLE beverage AUTO_INCREMENT = 1;
+ALTER TABLE category AUTO_INCREMENT = 1;
 
 INSERT INTO category (category_id, category_name, description) VALUES
  (1,'Signature Milk Tea Series','Creamy classics'),

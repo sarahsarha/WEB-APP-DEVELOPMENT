@@ -5,21 +5,21 @@ require __DIR__ . '/config/db.php';
 require __DIR__ . '/includes/header.php';
 ?>
 <main class="cat">
-<h1>Our Menu</h1>
-
-<div class="menu-tools">
-  <div id="category-tabs" class="tabs" role="tablist" aria-label="Beverage series"></div>
+<div class="menu-head">
+  <h1>Our Menu</h1>
   <label class="search">
     <span class="sr-only">Search beverages by name</span>
     <input type="search" id="search" maxlength="50" placeholder="Search beverages by name..." autocomplete="off">
   </label>
 </div>
 
+<div id="category-tabs" class="tabs" role="tablist" aria-label="Beverage series"></div>
+
 <p id="menu-status" class="status" role="status"></p>
 <noscript><p class="status">Please turn on JavaScript to browse the menu.</p></noscript>
 <section id="menu-grid" class="grid" aria-live="polite"></section>
 
-<!-- Customise panel -->
+<!-- Customisation panel (SRS Figure 8) -->
 <dialog id="customise" aria-labelledby="c-name">
   <form method="dialog" class="c-close"><button aria-label="Close">&times;</button></form>
   <div class="c-body">
@@ -27,13 +27,13 @@ require __DIR__ . '/includes/header.php';
     <div>
       <h2 id="c-name"></h2>
       <p id="c-series" class="muted"></p>
-      <p id="c-desc"></p>
+      <span class="badge-ok">Available</span>
     </div>
   </div>
 
-  <fieldset><legend>Cup size</legend><div id="c-sizes" class="choices"></div></fieldset>
-  <fieldset><legend>Sugar level</legend><div id="c-sugar" class="choices"></div></fieldset>
-  <fieldset><legend>Ice level</legend><div id="c-ice" class="choices"></div></fieldset>
+  <fieldset><legend>Cup Size</legend><div id="c-sizes" class="choices sizes"></div></fieldset>
+  <fieldset><legend>Sugar Level</legend><div id="c-sugar" class="choices"></div></fieldset>
+  <fieldset><legend>Ice Level</legend><div id="c-ice" class="choices"></div></fieldset>
 
   <div class="c-footer">
     <div class="stepper" aria-label="Quantity">
