@@ -72,20 +72,41 @@ $stmt = $pdo->prepare(
 $stmt->execute([$memberId]);
 $stats = $stmt->fetch();
 
-// Fetch transaction history (grouped by order)
+// Fetch transaction history with item-level price and subtotal (FR-RM-10)
 $stmt = $pdo->prepare(
     'SELECT o.order_id, o.order_number, o.order_date, o.total_amount, o.order_status,
-            GROUP_CONCAT(b.beverage_name SEPARATOR ", ") AS items,
-            COALESCE(SUM(oi.quantity), 0) AS total_qty
+            b.beverage_name, oi.quantity, oi.unit_price, oi.subtotal
      FROM orders o
      LEFT JOIN order_item oi ON o.order_id = oi.order_id
      LEFT JOIN beverage b ON oi.beverage_id = b.beverage_id
      WHERE o.member_id = ?
-     GROUP BY o.order_id
-     ORDER BY o.order_date DESC'
+     ORDER BY o.order_date DESC, oi.order_item_id ASC'
 );
 $stmt->execute([$memberId]);
-$orders = $stmt->fetchAll();
+$rows = $stmt->fetchAll();
+
+$orders = [];
+foreach ($rows as $row) {
+    $oid = (int) $row['order_id'];
+    if (!isset($orders[$oid])) {
+        $orders[$oid] = [
+            'order_id'     => $oid,
+            'order_number' => $row['order_number'],
+            'order_date'   => $row['order_date'],
+            'total_amount' => $row['total_amount'],
+            'order_status' => $row['order_status'],
+            'items'        => [],
+        ];
+    }
+    if ($row['beverage_name'] !== null) {
+        $orders[$oid]['items'][] = [
+            'name'       => $row['beverage_name'],
+            'quantity'   => (int) $row['quantity'],
+            'unit_price' => (float) $row['unit_price'],
+            'subtotal'   => (float) $row['subtotal'],
+        ];
+    }
+}
 
 $pageTitle = 'My Dashboard - LEAFORA';
 include 'includes/header.php';
@@ -184,6 +205,8 @@ include 'includes/header.php';
                   <th>Time</th>
                   <th>Items</th>
                   <th>Qty</th>
+                  <th>Price</th>
+                  <th>Sub-total</th>
                   <th>Total</th>
                   <th></th>
                 </tr>
@@ -193,8 +216,34 @@ include 'includes/header.php';
                   <tr>
                     <td><?php echo date('d M Y', strtotime($order['order_date'])); ?></td>
                     <td><?php echo date('g:i A', strtotime($order['order_date'])); ?></td>
-                    <td><?php echo htmlspecialchars($order['items'] ?? '-', ENT_QUOTES, 'UTF-8'); ?></td>
-                    <td><?php echo (int) $order['total_qty']; ?></td>
+                    <td>
+                      <?php if (empty($order['items'])): ?>
+                        -
+                      <?php else: ?>
+                        <?php echo implode('<br>', array_map(fn($i) => htmlspecialchars($i['name'], ENT_QUOTES, 'UTF-8'), $order['items'])); ?>
+                      <?php endif; ?>
+                    </td>
+                    <td>
+                      <?php if (empty($order['items'])): ?>
+                        0
+                      <?php else: ?>
+                        <?php echo implode('<br>', array_map(fn($i) => (string) $i['quantity'], $order['items'])); ?>
+                      <?php endif; ?>
+                    </td>
+                    <td>
+                      <?php if (empty($order['items'])): ?>
+                        -
+                      <?php else: ?>
+                        <?php echo implode('<br>', array_map(fn($i) => 'RM ' . number_format($i['unit_price'], 2), $order['items'])); ?>
+                      <?php endif; ?>
+                    </td>
+                    <td>
+                      <?php if (empty($order['items'])): ?>
+                        -
+                      <?php else: ?>
+                        <?php echo implode('<br>', array_map(fn($i) => 'RM ' . number_format($i['subtotal'], 2), $order['items'])); ?>
+                      <?php endif; ?>
+                    </td>
                     <td>RM <?php echo number_format((float) $order['total_amount'], 2); ?></td>
                     <td>
                       <a href="receipt.php?order_id=<?php echo (int) $order['order_id']; ?>" class="receipt-link">Receipt</a>
